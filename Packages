@@ -1,0 +1,13 @@
+Package: com.iramzi.tvpro.ios6
+Name: TV Pro iOS 6
+Version: 0.1.0
+Architecture: iphoneos-arm
+Maintainer: iRaMzi
+Section: Multimedia
+Description: Native TV Pro for iOS 6.
+Filename: ./debs/com.iramzi.tvpro.ios6_0.1.0_iphoneos-arm.deb
+Size: 13902
+MD5sum: a374ee51b39b20f58679e0bbcb5fd314
+SHA1: 1f2e812bd9c939745b043bcdbaba5e6d5b56713f
+SHA256: 706c0ec8e9bcc109f0747eb8618e3c78613e2ee0ebc3bfe5f3095978d0b19f7c
+
