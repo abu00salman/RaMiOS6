@@ -83,7 +83,8 @@ license_path=SRC/"LICENSE"
 require(license_path.exists() and "GNU GENERAL PUBLIC LICENSE" in license_path.read_text(),"Upstream license missing")
 old_guard="/private/var/mobile/Library/Preferences/com.aronsz26.webkit6.safari.guard.plist"
 guards=set(x.decode() for x in re.findall(rb'(?:/private)?/var/mobile/Library/Safari/[A-Za-z0-9_.-]+\.plist',loader))
-guards={x for x in guards if "guard" in x.lower()}
+guard_named={x for x in guards if "guard" in x.lower()}
+if guard_named: guards=guard_named
 require(len(guards)==1,"Cannot identify the tested loader guard path. Do not publish an untraceable binary; inspect strings and fix source first.")
 guard=next(iter(guards))
 print("Verified guard path from tested loader:",guard)
@@ -180,9 +181,10 @@ The snapshot has not been independently rebuilt bit-for-bit from a clean machine
     print("\n=== Release ready ===")
     run("git","-C",str(PUB),"diff","--cached","--stat")
     print("Only the listed packages, source and index will be published. No phone access performed.")
+    print("Review the source archive and build recipes for completeness and private data before entering PUBLISH:",dest)
     if input("Type PUBLISH to publish the tested beta packages and source: ").strip()!="PUBLISH":
         raise SystemExit("Staged locally; nothing pushed.")
-    run("git","-C",str(PUB),"commit","-m","Publish tested RaMiOS6 WebKit6 and Global PiP 1.0.4 with source")
+    run("git","-C",str(PUB),"-c","user.name=iRaMzi","-c","user.email=45781023+abu00salman@users.noreply.github.com","commit","-m","Publish tested RaMiOS6 WebKit6 and Global PiP 1.0.4 with source")
     run("git","-C",str(PUB),"push","origin","main")
 print("=== RaMiOS6 1.0.4 PUBLISHED ===")
 print("https://abu00salman.github.io/RaMiOS6/")
