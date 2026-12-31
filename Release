@@ -1,16 +1,16 @@
 Origin: RaMiOS6
 Label: RaMiOS6
 Suite: stable
-Version: 1.0
+Version: 1.0.4
 Codename: stable
 Architectures: iphoneos-arm
 Description: RaMiOS6 by iRaMzi
 MD5Sum:
- d41d8cd98f00b204e9800998ecf8427e 0 Packages
- fa9ac5a217b5547bc7dd4e6e894fe135 20 Packages.gz
+ 30dd1dd115747bdd78794446c28a1f96 3355 Packages
+ 5ea4a8e095880d946f3e9954a2bffcbd 1592 Packages.gz
 SHA1:
- da39a3ee5e6b4b0d3255bfef95601890afd80709 0 Packages
- 89892054d65b8b0dd6a081b33a97b6f2bd1fa267 20 Packages.gz
+ 9cfae0fdad17bf99b0764c2056acccd942ffd7c8 3355 Packages
+ 0112d8b017b433b955dbc218767fa06aabed1b02 1592 Packages.gz
 SHA256:
- e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 0 Packages
- 9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64 20 Packages.gz
+ 3f13b01e2873e92ebca1a7967bca8e279fbede54e8e60c5df63350c87b251cb0 3355 Packages
+ eb3d18cdfe30af3397e8302107b36f90ba350e73aa48311eb216e3f489a901b6 1592 Packages.gz

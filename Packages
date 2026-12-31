@@ -1,0 +1,54 @@
+Package: com.iramzi.ramios6.webkit6
+Name: RaMiOS6 WebKit6
+Version: 1.0.4
+Architecture: iphoneos-arm
+Maintainer: iRaMzi
+Author: iRaMzi
+Section: Tweaks
+Depends: com.aronsz26.webkit6 (= 1.1.2), mobilesubstrate
+Description: Modern browsing and media fixes / إصلاح تصفح وفيديو سفاري
+ Unofficial WebKit6 1.1.2 overlay: fixes the loader guard, adds the local reverse media broker for compatible video streams, and includes the RaM classic fullscreen player and aspect controls.
+ .
+ تعديل غير رسمي على WebKit6 1.1.2: إصلاح تحميل المحرك، ودعم الفيديو عبر وسيط محلي، ومشغل RaM الكلاسيكي والتحكم في ملاءمة الصورة وملء الشاشة.
+ .
+ Tested on iOS 6.1.3 only. Other iOS 6 releases are not verified.
+ Tested: iPhone 5 (iPhone5,2). Other devices, including iPhone 4/4S and iPads, are not verified.
+ Jailbreak, MobileSubstrate and original WebKit6 exactly 1.1.2. Back up before installation. Not a standalone browser.
+ .
+ اختُبر على iOS 6.1.3 فقط؛ بقية إصدارات iOS 6 غير مؤكدة.
+ الجهاز المختبر: iPhone 5 (iPhone5,2). لم يثبت التوافق على iPhone 4 أو 4S أو أجهزة iPad.
+ يتطلب جيلبريك وMobileSubstrate وWebKit6 الأصلي إصدار 1.1.2 تحديدًا. خذ نسخة احتياطية. ليس متصفحًا مستقلًا.
+Filename: ./debs/com.iramzi.ramios6.webkit6_1.0.4_iphoneos-arm.deb
+Size: 41123920
+MD5sum: adcf82a384954269c65bd2b79da51a58
+SHA1: 285ce0037322d7e4019c3508aa0005e0c637162a
+SHA256: 8a93d36d06723efabdafb7e5eaf7737d4d53f6ff98a805505515c16d4f87623e
+Depiction: https://abu00salman.github.io/RaMiOS6/depictions/webkit6.html
+
+Package: com.iramzi.ramios6.pip
+Name: RaMiOS6 Global PiP
+Version: 1.0.4
+Architecture: iphoneos-arm
+Maintainer: iRaMzi
+Author: iRaMzi
+Section: Tweaks
+Depends: com.iramzi.ramios6.webkit6 (= 1.0.4), mobilesubstrate
+Description: Floating video for iOS 6 / صورة داخل صورة
+ Experimental global floating video window for the RaM-modified Safari player. Drag or resize the window, play/pause, seek and adjust the video view using compact controls.
+ .
+ نافذة فيديو عائمة تجريبية خارج Safari مع مشغل RaM؛ تتيح السحب وتغيير الحجم والتشغيل والإيقاف والتقديم والتأخير وضبط عرض الفيديو.
+ .
+ Tested on iOS 6.1.3 only; other iOS versions are unverified.
+ Tested: iPhone 5 (iPhone5,2). Other iPhone, iPad and iPod models are not verified.
+ Jailbreak, MobileSubstrate and RaMiOS6 WebKit6 1.0.4. Respring after install. Not system-wide PiP for every app.
+ .
+ اختُبر على iOS 6.1.3 فقط، والإصدارات الأخرى غير مؤكدة.
+ الجهاز المختبر: iPhone 5 (iPhone5,2). لا يوجد تأكيد لبقية الأجهزة.
+ يتطلب جيلبريك وMobileSubstrate وحزمة RaMiOS6 WebKit6 1.0.4 وإعادة تشغيل SpringBoard. لا يدعم جميع التطبيقات تلقائيًا.
+Filename: ./debs/com.iramzi.ramios6.pip_1.0.4_iphoneos-arm.deb
+Size: 18644
+MD5sum: 04a11256aeed4bfcfe111d2020fa0c37
+SHA1: ea9a37b8861d0d2484f4813418d8d7ee48f1942d
+SHA256: 1d9828b7ca9a14da8f04098414afe06317cd924acc2a427828abeed0444ab837
+Depiction: https://abu00salman.github.io/RaMiOS6/depictions/pip.html
+
