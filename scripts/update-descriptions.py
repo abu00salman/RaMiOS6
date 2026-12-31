@@ -90,6 +90,9 @@ if (ROOT/"Packages.bz2").exists():
     (ROOT/"Packages.bz2").write_bytes(bz2.compress(text.encode("utf-8")))
 release=(ROOT/"Release").read_text()
 header=re.split(r"^(?:MD5Sum|SHA1|SHA256|SHA512):\s*$",release,1,flags=re.M)[0].rstrip()+"\n"
+header=re.sub(r"^Origin:.*$", "Origin: RaM-iOS6", header, flags=re.M)
+header=re.sub(r"^Label:.*$", "Label: RaM-iOS6", header, flags=re.M)
+header=re.sub(r"^Description:.*$", "Description: RaM-iOS6 by iRaMzi", header, flags=re.M)
 files=[name for name in ("Packages","Packages.gz","Packages.bz2") if (ROOT/name).exists()]
 for label,algorithm in (("MD5Sum","md5"),("SHA1","sha1"),("SHA256","sha256")):
     header+=label+":\n"
@@ -97,18 +100,18 @@ for label,algorithm in (("MD5Sum","md5"),("SHA1","sha1"),("SHA256","sha256")):
         b=(ROOT/name).read_bytes();header+=f" {hashlib.new(algorithm,b).hexdigest()} {len(b)} {name}\n"
 (ROOT/"Release").write_text(header)
 (ROOT/"depictions").mkdir(exist_ok=True)
-intro='<h1>RaMiOS6</h1><p><small>Developed by iRaMzi · iOS 6 legacy repository</small></p><p>Cydia: <a href="'+BASE+'">'+BASE+'</a></p><p class="rtl">أدوات لإحياء iOS 6. حالة التوافق موضحة لكل حزمة، والأجهزة غير المختبرة ليست مضمونة.</p>'
+intro='<h1>RaM-iOS6</h1><p><small>Developed by iRaMzi · iOS 6 legacy repository</small></p><p>Cydia: <a href="'+BASE+'">'+BASE+'</a></p><p class="rtl">أدوات لإحياء iOS 6. حالة التوافق موضحة لكل حزمة، والأجهزة غير المختبرة ليست مضمونة.</p>'
 body=intro
 for pid,m in PACKAGES.items():
     if pid=="com.iramzi.tvpro.ios6" and not TVPRO_APPROVED:
         (ROOT/"depictions"/"tvpro.html").unlink(missing_ok=True)
         continue
     body+=card(pid,m,available)
-    (ROOT/"depictions"/(m["slug"]+".html")).write_text(page(m["name"],'<p><a href="../">RaMiOS6</a></p>'+card(pid,m,available,True)),encoding="utf-8")
+    (ROOT/"depictions"/(m["slug"]+".html")).write_text(page(m["name"],'<p><a href="../">RaM-iOS6</a></p>'+card(pid,m,available,True)),encoding="utf-8")
 body+='<p><small>Upstream WebKit6 by <a href="https://github.com/aronsz26/WebKit6">aronsz26</a>. RaMiOS6 is an independent, unofficial modification.</small></p>'
 source=ROOT/"source/RaMiOS6-1.0.4-source.tar.gz"
 if source.exists():body+='<p><a href="source/RaMiOS6-1.0.4-source.tar.gz">Corresponding source / ملفات المصدر</a></p>'
-(ROOT/"index.html").write_text(page("RaMiOS6",body),encoding="utf-8")
+(ROOT/"index.html").write_text(page("RaM-iOS6",body),encoding="utf-8")
 print("=== Bilingual descriptions and compatibility updated ===")
 for pid in PACKAGES:
     if pid=="com.iramzi.tvpro.ios6" and not TVPRO_APPROVED: continue
