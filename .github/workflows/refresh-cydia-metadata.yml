@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/refresh-cydia-metadata.yml'
+      - 'scripts/update-descriptions.py'
 permissions:
   contents: write
 jobs:
