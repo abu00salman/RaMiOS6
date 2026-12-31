@@ -1,4 +1,4 @@
-# RaMiOS6
+# RaM-iOS6
 
 iOS 6 legacy projects by iRaMzi — أدوات وتطبيقات لإحياء iOS 6.
 
