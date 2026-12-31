@@ -1,10 +1,10 @@
-Origin: RaMiOS6
-Label: RaMiOS6
+Origin: RaM-iOS6
+Label: RaM-iOS6
 Suite: stable
 Version: 1.0.4
 Codename: stable
 Architectures: iphoneos-arm
-Description: RaMiOS6 by iRaMzi
+Description: RaM-iOS6 by iRaMzi
 MD5Sum:
  03142be18a9a46f6640404372959bc99 4340 Packages
  ef83c71b826d8f64628a014109a67de1 1991 Packages.gz
