@@ -1,0 +1,25 @@
+name: Refresh Cydia package descriptions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-cydia-metadata.yml'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate descriptions and checksums
+        run: python3 scripts/update-descriptions.py
+      - name: Commit refreshed repository index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Packages Packages.gz Release index.html depictions
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh bilingual Cydia descriptions"
+            git push
+          fi
