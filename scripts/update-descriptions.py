@@ -28,8 +28,8 @@ PACKAGES={
   "osar":"اختُبر على iOS 6.1.3 فقط؛ بقية إصدارات iOS 6 غير مؤكدة.",
   "devices":"Tested: iPhone 5 (iPhone5,2). Other devices, including iPhone 4/4S and iPads, are not verified.",
   "devicesar":"الجهاز المختبر: iPhone 5 (iPhone5,2). لم يثبت التوافق على iPhone 4 أو 4S أو أجهزة iPad.",
-  "requires":"Jailbreak, MobileSubstrate and original WebKit6 exactly 1.1.2. Back up before installation. Not a standalone browser.",
-  "requiresar":"يتطلب جيلبريك وMobileSubstrate وWebKit6 الأصلي إصدار 1.1.2 تحديدًا. خذ نسخة احتياطية. ليس متصفحًا مستقلًا.",
+  "requires":"Install on a jailbroken device with MobileSubstrate and original WebKit6 exactly 1.1.2. Install this package first, then RaMiOS6 Global PiP if desired. Close and reopen Safari. After both packages are installed, respring once. No new Home Screen icon is expected; the changes appear inside Safari. Back up before installing.",
+  "requiresar":"يتطلب جيلبريك وMobileSubstrate وWebKit6 الأصلي إصدار 1.1.2 تحديدًا. ثبّت هذه الحزمة أولًا، ثم Global PiP إذا أردت. أغلق Safari بالكامل وافتحه مجددًا. بعد تثبيت الحزمتين نفّذ Respring مرة واحدة. لن تظهر أيقونة جديدة لأن التعديل يعمل داخل Safari. خذ نسخة احتياطية قبل التثبيت.",
  },
  "com.iramzi.ramios6.pip":{
   "name":"RaMiOS6 Global PiP","version":"1.0.4","slug":"pip",
@@ -40,8 +40,8 @@ PACKAGES={
   "osar":"اختُبر على iOS 6.1.3 فقط، والإصدارات الأخرى غير مؤكدة.",
   "devices":"Tested: iPhone 5 (iPhone5,2). Other iPhone, iPad and iPod models are not verified.",
   "devicesar":"الجهاز المختبر: iPhone 5 (iPhone5,2). لا يوجد تأكيد لبقية الأجهزة.",
-  "requires":"Jailbreak, MobileSubstrate and RaMiOS6 WebKit6 1.0.4. Respring after install. Not system-wide PiP for every app.",
-  "requiresar":"يتطلب جيلبريك وMobileSubstrate وحزمة RaMiOS6 WebKit6 1.0.4 وإعادة تشغيل SpringBoard. لا يدعم جميع التطبيقات تلقائيًا.",
+  "requires":"Install RaMiOS6 WebKit6 1.0.4 first, then Global PiP. Respring once after installation. Open Safari, play a compatible video, enter the fullscreen player and tap the PiP button. No separate Home Screen icon is expected. If PiP is missing, close Safari completely, respring, reopen and retry. Not system-wide PiP for every app.",
+  "requiresar":"ثبّت RaMiOS6 WebKit6 1.0.4 أولًا ثم Global PiP. نفّذ Respring مرة واحدة بعد التثبيت، وافتح Safari وشغّل فيديو متوافقًا، ثم افتح المشغل بملء الشاشة واضغط زر PiP. لن تظهر أيقونة مستقلة. إذا لم يظهر الزر فأغلق Safari بالكامل ونفّذ Respring ثم أعد فتحه وجرب. لا يدعم جميع التطبيقات تلقائيًا.",
  },
 }
 
