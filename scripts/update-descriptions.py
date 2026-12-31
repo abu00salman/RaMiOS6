@@ -4,6 +4,8 @@ import gzip, hashlib, html, pathlib, re, sys
 
 ROOT=pathlib.Path(sys.argv[1]).resolve() if len(sys.argv)>1 else pathlib.Path(__file__).resolve().parent.parent
 BASE="https://abu00salman.github.io/RaMiOS6/"
+# TV Pro is private beta until the owner explicitly approves release.
+TVPRO_APPROVED=(ROOT/"TVPRO_RELEASE_APPROVED").is_file()
 PACKAGES={
  "com.iramzi.tvpro.ios6":{
   "name":"TV Pro iOS 6","version":"0.1.0","slug":"tvpro",
@@ -52,7 +54,9 @@ def metadata(text):
         if not entry: continue
         pid=re.search(r"^Package:\s*(\S+)",entry,re.M)
         if pid and pid.group(1) in PACKAGES:
-            pid=pid.group(1);m=PACKAGES[pid]
+            pid=pid.group(1)
+            if pid=="com.iramzi.tvpro.ios6" and not TVPRO_APPROVED: continue
+            m=PACKAGES[pid]
             entry=re.sub(r"^Description:.*(?:\n[ \t].*)*",lambda _:description(m),entry,flags=re.M)
             entry=re.sub(r"^Depiction:.*\n?","",entry,flags=re.M)
             entry=entry.strip()+"\nDepiction: "+BASE+"depictions/"+m["slug"]+".html"
@@ -61,7 +65,7 @@ def metadata(text):
                 path=file.group(1).removeprefix("./")
                 if (ROOT/path).is_file(): available[pid]=path
         out.append(entry)
-    return "\n\n".join(out)+"\n\n",available
+    return ("\n\n".join(out)+"\n\n" if out else ""),available
 
 CSS="""body{margin:0;background:#f2f5f8;color:#203147;font:16px Arial,sans-serif;line-height:1.55}main{max-width:720px;margin:0 auto;padding:24px 15px}h1{font-size:29px;margin:0 0 3px}h2{font-size:21px;margin:5px 0}h3{font-size:16px;margin:12px 0 0}p{margin:7px 0}article{background:white;border:1px solid #d5dfe9;border-radius:9px;padding:16px;margin:12px 0}a{color:#165b99}small{color:#526579}.tag{display:inline-block;background:#e8eef5;border-radius:4px;padding:2px 6px;font-size:13px}.rtl{direction:rtl;text-align:right}hr{border:0;border-top:1px solid #d5dfe9;margin:15px 0}.download{display:inline-block;padding:9px 12px;border-radius:6px;background:#245a87;color:white;text-decoration:none;margin:6px 0}"""
 def page(title,body):
@@ -96,6 +100,9 @@ for label,algorithm in (("MD5Sum","md5"),("SHA1","sha1"),("SHA256","sha256")):
 intro='<h1>RaMiOS6</h1><p><small>Developed by iRaMzi · iOS 6 legacy repository</small></p><p>Cydia: <a href="'+BASE+'">'+BASE+'</a></p><p class="rtl">أدوات لإحياء iOS 6. حالة التوافق موضحة لكل حزمة، والأجهزة غير المختبرة ليست مضمونة.</p>'
 body=intro
 for pid,m in PACKAGES.items():
+    if pid=="com.iramzi.tvpro.ios6" and not TVPRO_APPROVED:
+        (ROOT/"depictions"/"tvpro.html").unlink(missing_ok=True)
+        continue
     body+=card(pid,m,available)
     (ROOT/"depictions"/(m["slug"]+".html")).write_text(page(m["name"],'<p><a href="../">RaMiOS6</a></p>'+card(pid,m,available,True)),encoding="utf-8")
 body+='<p><small>Upstream WebKit6 by <a href="https://github.com/aronsz26/WebKit6">aronsz26</a>. RaMiOS6 is an independent, unofficial modification.</small></p>'
@@ -103,4 +110,6 @@ source=ROOT/"source/RaMiOS6-1.0.4-source.tar.gz"
 if source.exists():body+='<p><a href="source/RaMiOS6-1.0.4-source.tar.gz">Corresponding source / ملفات المصدر</a></p>'
 (ROOT/"index.html").write_text(page("RaMiOS6",body),encoding="utf-8")
 print("=== Bilingual descriptions and compatibility updated ===")
-for pid in PACKAGES:print(pid, "available" if pid in available else "not published")
+for pid in PACKAGES:
+    if pid=="com.iramzi.tvpro.ios6" and not TVPRO_APPROVED: continue
+    print(pid, "available" if pid in available else "not published")
