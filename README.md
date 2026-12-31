@@ -18,3 +18,5 @@ Each package page includes English and Arabic details, supported targets, and re
 Unverified device support is not guaranteed. Back up before installing experimental tweaks.
 
 WebKit6 upstream: [aronsz26/WebKit6](https://github.com/aronsz26/WebKit6). RaMiOS6 is an independent unofficial modification.
+
+**Release status / حالة النشر:** WebKit6 and Global PiP are tested on the development device. The public repository lists the verified packages once the owner uploads their local DEB files.
