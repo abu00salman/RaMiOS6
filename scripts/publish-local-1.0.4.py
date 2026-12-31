@@ -177,7 +177,8 @@ The snapshot has not been independently rebuilt bit-for-bit from a clean machine
     cards=[("TV Pro iOS 6","com.iramzi.tvpro.ios6_0.1.0_iphoneos-arm.deb"),("RaMiOS6 WebKit6 1.0.4",files[0].name),("RaMiOS6 Global PiP 1.0.4",files[1].name)]
     links="".join(f'<li><a href="debs/{fn}">{name} — DEB</a></li>' for name,fn in cards)
     (PUB/"index.html").write_text('<!doctype html><html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RaMiOS6</title><style>body{font:16px Arial,sans-serif;background:#edf2f8;color:#20324a;max-width:650px;margin:35px auto;padding:18px}a{color:#165b99}li{margin:14px 0}small{color:#444}</style><h1>RaMiOS6</h1><p>Developed by iRaMzi</p><p>Add this URL to Cydia.</p><ul>'+links+'<li><a href="ipa/TVPro-iOS6-0.1.ipa">TV Pro IPA</a></li><li><a href="source/RaMiOS6-1.0.4-source.tar.gz">WebKit6 and RaMiOS6 source</a></li></ul><p>Official upstream: <a href="https://github.com/aronsz26/WebKit6">WebKit6 by aronsz26</a>. Experimental iOS 6 beta; WebKit6 1.1.2 required for the RaM overlay. Back up before testing.</p></html>')
-    run("git","-C",str(PUB),"add","Packages","Packages.gz","Release","index.html","source/"+archive.name,"source/WebKit6-LICENSE","source/RaMiOS6-1.0.4-SOURCE.md",*[str(pathlib.Path("debs")/p.name) for p in files])
+    run("python3",str(PUB/"scripts/update-descriptions.py"),str(PUB))
+    run("git","-C",str(PUB),"add","Packages","Packages.gz","Release","index.html","depictions","source/"+archive.name,"source/WebKit6-LICENSE","source/RaMiOS6-1.0.4-SOURCE.md",*[str(pathlib.Path("debs")/p.name) for p in files])
     print("\n=== Release ready ===")
     run("git","-C",str(PUB),"diff","--cached","--stat")
     print("Only the listed packages, source and index will be published. No phone access performed.")
