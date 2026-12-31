@@ -6,11 +6,11 @@ Codename: stable
 Architectures: iphoneos-arm
 Description: RaMiOS6 by iRaMzi
 MD5Sum:
- 30dd1dd115747bdd78794446c28a1f96 3355 Packages
- 5ea4a8e095880d946f3e9954a2bffcbd 1592 Packages.gz
+ 03142be18a9a46f6640404372959bc99 4340 Packages
+ ef83c71b826d8f64628a014109a67de1 1991 Packages.gz
 SHA1:
- 9cfae0fdad17bf99b0764c2056acccd942ffd7c8 3355 Packages
- 0112d8b017b433b955dbc218767fa06aabed1b02 1592 Packages.gz
+ 43685a4abd762858eb62bdf9ddfec6c70a1342f6 4340 Packages
+ 2a23afc3591235fad51b40d62bef3e46b29d19b4 1991 Packages.gz
 SHA256:
- 3f13b01e2873e92ebca1a7967bca8e279fbede54e8e60c5df63350c87b251cb0 3355 Packages
- eb3d18cdfe30af3397e8302107b36f90ba350e73aa48311eb216e3f489a901b6 1592 Packages.gz
+ 1558aa7fc52fd6f9852965acfa62dd34f94ce66c388243cb5de6ef8ace602c9e 4340 Packages
+ a48caaa5554613717375ec1a1e5114cca3c38496ebb1f3c7cbb14f614aeb8bca 1991 Packages.gz
