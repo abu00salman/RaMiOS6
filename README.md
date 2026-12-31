@@ -19,4 +19,16 @@ Unverified device support is not guaranteed. Back up before installing experimen
 
 WebKit6 upstream: [aronsz26/WebKit6](https://github.com/aronsz26/WebKit6). RaMiOS6 is an independent unofficial modification.
 
-**Release status / حالة النشر:** WebKit6 and Global PiP are tested on the development device. The public repository lists the verified packages once the owner uploads their local DEB files.
+**Release status / حالة النشر:** WebKit6 and Global PiP are tested on the development device. Both packages are published in the public repository.
+
+## Installation / طريقة التثبيت
+
+1. Install the original WebKit6 1.1.2 and MobileSubstrate on your jailbroken device.
+2. Install RaMiOS6 WebKit6 1.0.4, then RaMiOS6 Global PiP 1.0.4.
+3. Respring once, then close and reopen Safari. Play a compatible video and enter fullscreen to use PiP. Neither tweak adds a separate Home Screen icon.
+4. If the PiP button is missing, close Safari entirely, respring, reopen and test again.
+
+1. ثبّت WebKit6 الأصلي 1.1.2 وMobileSubstrate.
+2. ثبّت RaMiOS6 WebKit6 1.0.4 ثم RaMiOS6 Global PiP 1.0.4.
+3. نفّذ Respring مرة واحدة، ثم أغلق Safari وأعد فتحه وشغّل فيديو متوافقًا وافتح المشغل بكامل الشاشة. لا تظهر أيقونة مستقلة للأداتين.
+4. إذا لم يظهر زر PiP، أغلق Safari بالكامل ثم نفّذ Respring وأعد فتحه وجرب.
